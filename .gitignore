@@ -1,0 +1,41 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# next
+/.next/
+/out/
+
+# production
+/build
+
+# env and secrets
+.env
+.env*.local
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# debug / os
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# firebase
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+# tests
+/coverage
+
+# typescript
+*.tsbuildinfo
