@@ -21,15 +21,17 @@ export function ProductGallery({
 
   return (
     <div>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-mist sm:aspect-square">
-        {!current || current.kind === "illustrative" || !current.url ? (
-          <DeviceArt modelName={modelName} colorHex={colorHex} showLegend />
-        ) : (
+      <div className="relative aspect-square overflow-hidden rounded-[28px] bg-mist lg:rounded-[32px]">
+        {current?.url ? (
           <Image src={current.url} alt={current.alt} fill className="object-contain p-8" sizes="(min-width: 1024px) 50vw, 100vw" priority />
+        ) : (
+          <DeviceArt modelName={modelName} colorHex={colorHex} showLegend />
         )}
-        {current?.kind === "actual" ? (
+        {current?.kind === "actual" && !current.pendingReplacement ? (
           <span className="absolute bottom-4 left-4 rounded-full bg-white px-3 py-1 text-[11px]">Fotografía del equipo</span>
-        ) : null}
+        ) : (
+          <span className="absolute bottom-4 left-4 rounded-full bg-white px-3 py-1 text-[11px]">Imagen ilustrativa</span>
+        )}
       </div>
       {slides.length > 1 ? (
         <div className="mt-3 flex gap-2 overflow-x-auto">
@@ -41,7 +43,7 @@ export function ProductGallery({
               onClick={() => setIndex(slideIndex)}
               className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border ${slideIndex === index ? "border-ink" : "border-line"} bg-mist`}
             >
-              {slide.url && slide.kind === "actual" ? (
+              {slide.url ? (
                 <Image src={slide.url} alt="" width={64} height={64} className="h-full w-full object-cover" />
               ) : (
                 <span className="grid h-full place-items-center text-[10px] text-muted">Ilustración</span>

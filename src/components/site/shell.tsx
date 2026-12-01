@@ -40,9 +40,9 @@ export function SiteHeader({ business, status }: { business: BusinessSettings; s
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Saltar al contenido
       </a>
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-6 px-5">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 lg:h-[4.5rem] lg:gap-6 lg:px-5">
         <Link href="/" className="shrink-0" aria-label="Mundo Apple">
-          <Image src="/brand/mundo-apple-logo.png" alt="Mundo Apple" width={56} height={56} className="h-12 w-12" priority />
+          <Image src="/brand/mundo-apple-logo.png" alt="Mundo Apple" width={56} height={56} className="h-9 w-9 lg:h-12 lg:w-12" priority />
         </Link>
         <nav className="hidden items-center gap-5 text-sm lg:flex" aria-label="Principal">
           {links.map(([label, hrefItem]) => (
@@ -55,7 +55,7 @@ export function SiteHeader({ business, status }: { business: BusinessSettings; s
           <ConsultLink href={href} channel={channel} className={buttonClass("primary", "hidden sm:inline-flex")}>
             Consultar
           </ConsultLink>
-          <button type="button" className="grid size-11 place-items-center rounded-full border border-line lg:hidden" aria-label="Abrir menú" onClick={() => setOpen(true)}>
+          <button type="button" className="grid size-10 place-items-center rounded-full border border-line lg:hidden" aria-label="Abrir menú" onClick={() => setOpen(true)}>
             <Menu className="size-5" />
           </button>
         </div>
@@ -77,7 +77,7 @@ export function SiteHeader({ business, status }: { business: BusinessSettings; s
           </div>
           <nav className="grid px-5" aria-label="Móvil">
             {links.map(([label, hrefItem]) => (
-              <Link key={hrefItem} href={hrefItem} className="border-b border-line py-4 text-lg" onClick={() => setOpen(false)}>
+              <Link key={hrefItem} href={hrefItem} className="border-b border-line py-3 text-base" onClick={() => setOpen(false)}>
                 {label}
               </Link>
             ))}
@@ -96,9 +96,9 @@ export function SiteFooter({ business }: { business: BusinessSettings }) {
   const channel = contactChannel(business);
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-[1.3fr_1fr_1fr] md:px-5 md:py-14">
         <div>
-          <Image src="/brand/mundo-apple-logo.png" alt="Mundo Apple" width={64} height={64} className="h-16 w-16" />
+          <Image src="/brand/mundo-apple-logo.png" alt="Mundo Apple" width={64} height={64} className="h-12 w-12 md:h-16 md:w-16" />
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted">{business.description}</p>
         </div>
         <div>
@@ -154,7 +154,7 @@ export function FloatingContact({ business }: { business: BusinessSettings }) {
     <ConsultLink
       href={href}
       channel={channel}
-      className="fixed bottom-4 right-4 z-40 grid size-14 place-items-center rounded-full bg-ink text-white shadow-lg md:bottom-6"
+      className="fixed bottom-4 right-4 z-40 grid size-12 place-items-center rounded-full bg-ink text-white shadow-lg md:bottom-6 md:size-14"
     >
       <WhatsAppMark className="size-7" />
       <span className="sr-only">Consultar por WhatsApp</span>

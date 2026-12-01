@@ -4,6 +4,7 @@ import { ConsultLink } from "@/components/consult-link";
 import { WhatsAppMark } from "@/components/whatsapp-mark";
 import { ProductGallery } from "@/components/site/gallery";
 import { ProductCard } from "@/components/site/product-card";
+import { SpecsSection } from "@/components/site/specs-section";
 import { ViewBeacon } from "@/components/view-beacon";
 import { buttonClass } from "@/components/button-styles";
 import { consultTarget, schemaAvailability, specEntries, toProductCard, visibleFinancing } from "@/features/catalog/present";
@@ -48,7 +49,7 @@ export function ProductView({
   };
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-8 lg:py-14">
+    <article className="mx-auto max-w-6xl px-4 py-5 lg:px-5 lg:py-14">
       <ViewBeacon listingId={listing.id} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="text-sm text-muted" aria-label="Miga de pan">
@@ -58,14 +59,14 @@ export function ProductView({
         <span> / </span>
         <span className="text-ink">{listing.modelName}</span>
       </nav>
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+      <div className="mt-4 grid gap-5 lg:mt-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
         <ProductGallery images={listing.images} modelName={listing.modelName} colorHex={listing.colorHex} />
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-muted">
             {listing.brand} · {listing.condition === "nuevo" ? "Nuevo" : "Usado"}
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{listing.title}</h1>
-          <p className="mt-4 text-lg text-muted">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight lg:mt-3 lg:text-5xl">{listing.title}</h1>
+          <p className="mt-2 text-base text-muted lg:mt-4 lg:text-lg">
             {listing.storageGb} GB
             {listing.colorName ? ` · ${listing.colorName}` : " · Color a confirmar"}
           </p>
@@ -74,7 +75,7 @@ export function ProductView({
           ) : (
             <p className="mt-4 text-sm">{availability.label}</p>
           )}
-          <p className="mt-8 text-4xl font-semibold tracking-tight">{formatArsFromCents(listing.cashArsCents)}</p>
+          <p className="mt-5 text-3xl font-semibold tracking-tight lg:mt-8 lg:text-4xl">{formatArsFromCents(listing.cashArsCents)}</p>
           <p className="mt-1 text-sm text-muted">Precio efectivo</p>
           {listing.listArsCents > 0 ? (
             <p className="mt-3 text-sm text-muted">Precio de lista {formatArsFromCents(listing.listArsCents)}</p>
@@ -91,7 +92,7 @@ export function ProductView({
       </div>
 
       {listing.condition === "usado" ? (
-        <section className="mt-14 rounded-[32px] bg-mist p-6 sm:p-8">
+        <section className="mt-8 rounded-[28px] bg-mist p-5 lg:mt-14 lg:rounded-[32px] lg:p-8">
           <h2 className="text-2xl font-semibold tracking-tight">Estado del equipo</h2>
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
@@ -120,7 +121,7 @@ export function ProductView({
         </section>
       ) : null}
 
-      <section className="mt-14 grid gap-10 lg:grid-cols-2">
+      <section className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-2 lg:gap-10">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Descripción</h2>
           <p className="mt-4 whitespace-pre-line text-sm leading-7 text-muted">{listing.description}</p>
@@ -165,41 +166,13 @@ export function ProductView({
       </section>
 
       {specs.length > 0 ? (
-        <section className="mt-14">
-          <h2 className="text-2xl font-semibold tracking-tight">Ficha técnica</h2>
-          <p className="mt-3 max-w-3xl text-sm text-muted">
-            Los datos generales corresponden al modelo publicado por Apple. La batería, el color, el estado y el precio corresponden a esta unidad.
-          </p>
-          <dl className="mt-6 divide-y divide-line border-y border-line">
-            {specs.map(([label, value]) => (
-              <div key={label} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-                <dt className="text-sm text-muted">{label}</dt>
-                <dd className="text-sm leading-6">{value}</dd>
-              </div>
-            ))}
-            {listing.specs.extras.length > 0 ? (
-              <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-                <dt className="text-sm text-muted">Características adicionales</dt>
-                <dd className="text-sm leading-6">{listing.specs.extras.join(" · ")}</dd>
-              </div>
-            ) : null}
-          </dl>
-          {listing.specs.sourceUrl ? (
-            <p className="mt-4 text-xs text-muted">
-              Fuente:{" "}
-              <a href={listing.specs.sourceUrl} className="underline" target="_blank" rel="noopener noreferrer">
-                ficha de Apple
-              </a>
-              . {listing.specs.sourceNote}
-            </p>
-          ) : null}
-        </section>
+        <SpecsSection rows={specs} extras={listing.specs.extras} sourceUrl={listing.specs.sourceUrl} sourceNote={listing.specs.sourceNote} />
       ) : null}
 
       {related.length > 0 ? (
-        <section className="mt-16">
+        <section className="mt-8 lg:mt-16">
           <h2 className="text-2xl font-semibold tracking-tight">También podés mirar</h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-5 xl:grid-cols-4">
             {related.map((item) => (
               <ProductCard key={item.id} item={toProductCard(item, business)} />
             ))}

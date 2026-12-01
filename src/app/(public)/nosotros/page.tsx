@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 export default async function AboutPage() {
   const [about, business] = await Promise.all([getAboutContent(), getBusiness()]);
   return (
-    <article className="mx-auto max-w-3xl px-5 py-14">
+    <article className="mx-auto max-w-3xl px-4 py-8 lg:px-5 lg:py-14">
       <p className="text-xs uppercase tracking-[0.18em] text-muted">{business.data.location}</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">{about.data.title}</h1>
+      <h1 className="mt-3 text-2xl font-semibold tracking-tight lg:text-4xl">{about.data.title}</h1>
       <div className="mt-8 grid gap-5 text-base leading-8 text-ink/80">
         {about.data.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

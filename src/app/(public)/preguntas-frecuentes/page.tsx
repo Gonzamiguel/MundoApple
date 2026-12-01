@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default async function FaqPage() {
   const faq = await getFaqContent();
   return (
-    <article className="mx-auto max-w-3xl px-5 py-14">
-      <h1 className="text-4xl font-semibold tracking-tight">Preguntas frecuentes</h1>
+    <article className="mx-auto max-w-3xl px-4 py-8 lg:px-5 lg:py-14">
+      <h1 className="text-2xl font-semibold tracking-tight lg:text-4xl">Preguntas frecuentes</h1>
       <div className="mt-8 divide-y divide-line border-y border-line">
         {faq.data.items.map((item) => (
           <details key={item.question} className="py-4">

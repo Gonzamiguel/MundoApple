@@ -70,8 +70,8 @@ export function toProductCard(listing: Listing, business: BusinessSettings): Pro
     availabilityTone: availability.tone,
     consultHref: consult.href,
     consultLabel: consult.label,
-    illustrative: !cover?.url || cover.kind === "illustrative",
-    imageUrl: cover?.kind === "actual" ? cover.url : null,
+    illustrative: !cover?.url || cover.kind !== "actual" || cover.pendingReplacement,
+    imageUrl: cover?.url ?? null,
     imageAlt: cover?.alt ?? listing.modelName,
     internalCode: listing.internalCode,
   };

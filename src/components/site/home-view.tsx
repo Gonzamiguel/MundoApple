@@ -13,6 +13,35 @@ import type { BusinessSettings, DataStatus, HomeContent, Listing, PricingSetting
 
 const benefitIcons = [Smartphone, Compass, WalletCards, MessageCircle];
 
+const categoryPhotos: Record<string, { src: string; alt: string }> = {
+  usados: { src: "/home/usados.webp", alt: "Imagen ilustrativa de un iPhone usado" },
+  nuevos: { src: "/home/nuevos.webp", alt: "Imagen ilustrativa de un iPhone nuevo" },
+  proximos: { src: "/home/ingresos.webp", alt: "Imagen ilustrativa de un próximo ingreso" },
+};
+
+function IllustrativePhoto({
+  src,
+  alt,
+  sizes,
+  priority = false,
+  compact = false,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  compact?: boolean;
+}) {
+  return (
+    <>
+      <Image src={src} alt={alt} fill className={compact ? "object-contain p-2 md:p-6" : "object-contain p-6"} sizes={sizes} priority={priority} />
+      <span className={compact ? "absolute bottom-2 left-2 hidden rounded-full bg-white px-2 py-0.5 text-[10px] md:bottom-4 md:left-4 md:inline md:px-3 md:py-1 md:text-[11px]" : "absolute bottom-4 left-4 rounded-full bg-white px-3 py-1 text-[11px]"}>
+        Imagen ilustrativa
+      </span>
+    </>
+  );
+}
+
 export function HomeView({
   home,
   listings,
@@ -38,40 +67,46 @@ export function HomeView({
   return (
     <div>
       {home.hero.enabled ? (
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+        <section className="mx-auto grid max-w-6xl items-center gap-5 px-4 py-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-5 lg:py-20">
           <FadeIn>
             <p className="text-xs uppercase tracking-[0.22em] text-muted">{business.location}</p>
-            <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight sm:text-6xl">{home.hero.title}</h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 text-muted">{home.hero.subtitle}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={home.hero.primaryCtaHref} className={buttonClass("primary", "min-h-12")}>
-                {home.hero.primaryCtaLabel}
+            <h1 className="mt-2 max-w-xl text-3xl font-semibold tracking-tight lg:mt-4 lg:text-6xl">{home.hero.title}</h1>
+            <p className="mt-3 max-w-lg text-base leading-6 text-muted lg:mt-6 lg:text-lg lg:leading-8">{home.hero.subtitle}</p>
+            <div className="mt-5 flex gap-2 lg:mt-8">
+              <Link href={home.hero.primaryCtaHref} className={buttonClass("primary", "min-h-11 flex-1 px-3 lg:flex-none lg:px-5")}>
+                <span className="lg:hidden">Catálogo</span>
+                <span className="hidden lg:inline">{home.hero.primaryCtaLabel}</span>
               </Link>
-              <ConsultLink href={href} channel={channel} className={buttonClass("secondary", "min-h-12")}>
-                {channel === "whatsapp" ? home.hero.secondaryCtaLabel : "Consultar por Instagram"}
+              <ConsultLink href={href} channel={channel} className={buttonClass("secondary", "min-h-11 flex-1 px-3 lg:flex-none lg:px-5")}>
+                <span className="lg:hidden">{channel === "whatsapp" ? "WhatsApp" : "Instagram"}</span>
+                <span className="hidden lg:inline">{channel === "whatsapp" ? home.hero.secondaryCtaLabel : "Consultar por Instagram"}</span>
               </ConsultLink>
             </div>
           </FadeIn>
-          <div className="relative flex h-[28rem] items-center justify-center overflow-hidden rounded-[32px] bg-mist sm:h-[32rem]">
+          <div className="relative hidden h-52 items-center justify-center overflow-hidden rounded-[28px] bg-mist sm:h-72 lg:flex lg:h-[32rem] lg:rounded-[32px]">
             {home.hero.imageUrl ? (
               <Image src={home.hero.imageUrl} alt={home.hero.imageAlt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" priority />
             ) : (
-              <DeviceArt modelName={home.hero.illustrativeModel} colorHex={home.hero.illustrativeColorHex} showLegend />
+              <IllustrativePhoto src="/home/hero.webp" alt="Imagen ilustrativa de un iPhone" sizes="(min-width: 1024px) 50vw, 100vw" priority />
             )}
           </div>
         </section>
       ) : null}
 
       {home.categoriesEnabled ? (
-        <section className="mx-auto grid max-w-6xl gap-4 px-5 pb-8 md:grid-cols-3">
+        <section className="mx-auto grid max-w-6xl grid-cols-3 gap-2 px-4 pb-4 md:gap-4 md:px-5 md:pb-8">
           {home.categories.map((category) => (
-            <Link key={category.key} href={category.href} className="overflow-hidden rounded-[28px] border border-line">
-              <div className="flex h-80 items-center justify-center bg-mist">
-                <DeviceArt modelName={category.illustrativeModel} colorHex={category.illustrativeColorHex} />
+            <Link key={category.key} href={category.href} className="overflow-hidden rounded-2xl border border-line md:rounded-[28px]">
+              <div className="relative flex h-24 items-center justify-center bg-mist md:h-80">
+                {categoryPhotos[category.key] ? (
+                  <IllustrativePhoto src={categoryPhotos[category.key].src} alt={categoryPhotos[category.key].alt} sizes="(min-width: 768px) 33vw, 33vw" compact />
+                ) : (
+                  <DeviceArt modelName={category.illustrativeModel} colorHex={category.illustrativeColorHex} />
+                )}
               </div>
-              <div className="p-5">
-                <h2 className="text-xl font-semibold tracking-tight">{category.title}</h2>
-                <p className="mt-2 text-sm leading-6 text-muted">{category.description}</p>
+              <div className="p-2 md:p-5">
+                <h2 className="text-sm font-semibold leading-5 tracking-tight md:text-xl">{category.title}</h2>
+                <p className="mt-2 hidden text-sm leading-6 text-muted md:block">{category.description}</p>
               </div>
             </Link>
           ))}
@@ -79,17 +114,26 @@ export function HomeView({
       ) : null}
 
       {home.featuredEnabled ? (
-        <section className="mx-auto max-w-6xl px-5 py-12">
+        <section className="mx-auto max-w-6xl px-4 py-8 lg:px-5 lg:py-12">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight">{home.featuredTitle}</h2>
-            <p className="mt-3 text-muted">{home.featuredSubtitle}</p>
+            <h2 className="text-2xl font-semibold tracking-tight lg:text-3xl">{home.featuredTitle}</h2>
+            <p className="mt-2 text-sm text-muted lg:mt-3 lg:text-base">{home.featuredSubtitle}</p>
           </div>
           {featured.length > 0 ? (
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {featured.map((listing) => (
-                <ProductCard key={listing.id} item={toProductCard(listing, business)} />
-              ))}
-            </div>
+            <>
+              <div className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:gap-5 xl:grid-cols-3">
+                {featured.map((listing, index) => (
+                  <div key={listing.id} className={index >= 4 ? "hidden lg:contents" : "contents"}>
+                    <ProductCard item={toProductCard(listing, business)} />
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5 flex justify-center">
+                <Link href="/catalogo" className={buttonClass("secondary")}>
+                  Ver más
+                </Link>
+              </div>
+            </>
           ) : (
             <p className="mt-8 rounded-[28px] border border-dashed border-line px-6 py-10 text-sm text-muted">
               {status === "ok"
@@ -103,8 +147,8 @@ export function HomeView({
 
       {home.benefitsEnabled ? (
         <section className="bg-mist">
-          <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 className="text-3xl font-semibold tracking-tight">{home.benefitsTitle}</h2>
+          <div className="mx-auto max-w-6xl px-4 py-10 lg:px-5 lg:py-16">
+            <h2 className="text-2xl font-semibold tracking-tight lg:text-3xl">{home.benefitsTitle}</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {home.benefits.map((benefit, index) => {
                 const Icon = benefitIcons[index % benefitIcons.length];
@@ -122,11 +166,11 @@ export function HomeView({
       ) : null}
 
       {home.incomingEnabled ? (
-        <section className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="text-3xl font-semibold tracking-tight">{home.incomingTitle}</h2>
-          <p className="mt-3 max-w-2xl text-muted">{home.incomingSubtitle}</p>
+        <section className="mx-auto max-w-6xl px-4 py-10 lg:px-5 lg:py-16">
+          <h2 className="text-2xl font-semibold tracking-tight lg:text-3xl">{home.incomingTitle}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted lg:mt-3 lg:text-base">{home.incomingSubtitle}</p>
           {incoming.length > 0 ? (
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:gap-5 xl:grid-cols-3">
               {incoming.map((listing) => (
                 <ProductCard key={listing.id} item={toProductCard(listing, business)} />
               ))}
@@ -149,9 +193,9 @@ export function HomeView({
       ) : null}
 
       {home.finalCtaEnabled ? (
-        <section className="mx-auto max-w-6xl px-5 pb-16">
-          <div className="rounded-[32px] bg-ink px-6 py-14 text-center text-white sm:px-12">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">{home.finalCtaTitle}</h2>
+        <section className="mx-auto max-w-6xl px-4 pb-10 lg:px-5 lg:pb-16">
+          <div className="rounded-[28px] bg-ink px-5 py-8 text-center text-white lg:rounded-[32px] lg:px-12 lg:py-14">
+            <h2 className="text-2xl font-semibold tracking-tight lg:text-5xl">{home.finalCtaTitle}</h2>
             <p className="mx-auto mt-4 max-w-xl text-white/75">{home.finalCtaSubtitle}</p>
             <ConsultLink href={href} channel={channel} className={buttonClass("inverse", "mt-8 min-h-12")}>
               {home.finalCtaLabel}

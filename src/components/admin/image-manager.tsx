@@ -96,8 +96,10 @@ export function ImageManager({ listing }: { listing: Listing }) {
     <section className="rounded-[28px] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Imágenes de {listing.internalCode}</h2>
-          <p className="mt-1 text-xs text-muted">JPG, PNG o WebP de hasta 8 MB. No mezcles fotos de otra generación.</p>
+          <h2 className="text-lg font-semibold">Fotos de esta unidad</h2>
+          <p className="mt-1 text-xs text-muted">
+            Subí las fotos de {listing.modelName} ({listing.internalCode}). Podés cambiarlas cuando quieras. La portada es la que se ve en la web. JPG, PNG o WebP de hasta 8 MB.
+          </p>
         </div>
         <label className="cursor-pointer rounded-full border border-line px-4 py-2 text-sm">
           Subir fotos

@@ -183,11 +183,12 @@ export function ListingForm({
               <Select {...form.register("stockStatus")}>
                 <option value="disponible">Disponible</option>
                 <option value="reservado">Reservado</option>
-                <option value="vendido">Vendido</option>
+                {watched.stockStatus === "vendido" ? <option value="vendido">Vendido</option> : null}
                 <option value="proximo_ingreso">Próximo ingreso</option>
                 <option value="consultar">Consultar disponibilidad</option>
                 <option value="oculto">Oculto</option>
               </Select>
+              <span className="text-xs text-muted">Para dejarlo vendido usá Anotar venta, así se guarda el precio cobrado.</span>
             </Field>
             <Field label="Cantidad" error={form.formState.errors.quantity?.message}>
               <Input type="number" min={0} {...form.register("quantity")} />
@@ -301,7 +302,11 @@ export function ListingForm({
           {watched.storageGb || "—"} GB · {watched.colorPending || !watched.colorName ? "Color a confirmar" : watched.colorName}
         </p>
         <p className="mt-3 text-2xl font-semibold">{formatArsFromCents(previewCents)}</p>
-        <p className="mt-2 text-xs text-muted">La vista usa los datos del formulario. Las fotos reales se administran después de guardar.</p>
+        <p className="mt-2 text-xs text-muted">
+          {editing
+            ? "La vista previa usa el dibujo. La foto real de esta unidad está arriba y es la que se publica."
+            : "Guardá la ficha. En la pantalla siguiente subís las fotos de esta unidad."}
+        </p>
       </aside>
     </form>
   );

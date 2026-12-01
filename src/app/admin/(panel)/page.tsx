@@ -38,7 +38,7 @@ export default async function DashboardPage() {
       <div className="flex flex-wrap gap-2 text-sm">
         <Link href="/admin/productos/nuevo" className="rounded-full bg-ink px-4 py-2 text-white">Agregar producto</Link>
         <Link href="/admin/precios" className="rounded-full border border-line bg-white px-4 py-2">Cambiar cotización</Link>
-        <Link href="/admin/inventario" className="rounded-full border border-line bg-white px-4 py-2">Administrar stock</Link>
+        <Link href="/admin/productos" className="rounded-full border border-line bg-white px-4 py-2">Ver equipos</Link>
         <Link href="/admin/contenidos" className="rounded-full border border-line bg-white px-4 py-2">Editar contenido</Link>
       </div>
       <section className="rounded-[28px] bg-white p-5">

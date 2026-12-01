@@ -4,7 +4,6 @@ import {
   BarChart3,
   BadgeDollarSign,
   TrendingUp,
-  ImageIcon,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -12,7 +11,6 @@ import {
   Settings,
   Sparkles,
   Upload,
-  Warehouse,
   FileText,
 } from "lucide-react";
 import Image from "next/image";
@@ -24,13 +22,11 @@ import { cn } from "@/lib/utils";
 
 const links = [
   ["/admin", "Dashboard", LayoutDashboard],
-  ["/admin/productos", "Productos", Package],
-  ["/admin/inventario", "Inventario", Warehouse],
+  ["/admin/productos", "Equipos", Package],
   ["/admin/precios", "Precios y financiación", BadgeDollarSign],
   ["/admin/ganancia", "Ganancia", TrendingUp],
   ["/admin/proximos", "Próximos ingresos", Sparkles],
   ["/admin/contenidos", "Contenido web", FileText],
-  ["/admin/imagenes", "Imágenes", ImageIcon],
   ["/admin/consultas", "Consultas", BarChart3],
   ["/admin/importar", "Importar lista", Upload],
   ["/admin/configuracion", "Configuración", Settings],
